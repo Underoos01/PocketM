@@ -1,0 +1,6 @@
+{
+  "name": "RupeeFlow",
+  "description": "Smart, calm student money toolkit for allowances, daily spend pace, and shared bills.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

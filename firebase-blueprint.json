@@ -1,0 +1,534 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private personal preferences, allowance schedule, and daily spending limit settings for an authenticated RupeeFlow user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "description": "User display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email address (strictly owner-only PII).",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "avatar": {
+          "type": "string",
+          "description": "Emoji avatar identifier.",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "monthlyAllowance": {
+          "type": "number",
+          "description": "Monthly allowance in Rupees."
+        },
+        "dailySpendingLimitMode": {
+          "type": "string",
+          "enum": ["auto", "custom"],
+          "description": "Whether daily safe-to-spend is dynamically computed or fixed."
+        },
+        "customDailyLimit": {
+          "type": "number",
+          "description": "Custom daily spend limit in Rupees."
+        },
+        "allowanceDayOfMonth": {
+          "type": "integer",
+          "description": "Day of month (1-31) when allowance arrives."
+        },
+        "alertThresholdPercent": {
+          "type": "integer",
+          "description": "Budget warning threshold percentage (50-100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when user profile was initialized."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when user profile was last modified."
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "avatar",
+        "monthlyAllowance",
+        "dailySpendingLimitMode",
+        "customDailyLimit",
+        "allowanceDayOfMonth",
+        "alertThresholdPercent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "A user payment account (bank, UPI, physical cash, or savings stash).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "type": {
+          "type": "string",
+          "enum": ["bank", "campus_card", "cash", "savings"]
+        },
+        "accountNumber": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "balance": {
+          "type": "number"
+        },
+        "initialAllocation": {
+          "type": "number"
+        },
+        "icon": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "badgeText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "isOnline": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "type",
+        "balance",
+        "initialAllocation",
+        "icon",
+        "badgeText",
+        "isOnline",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BudgetCategory": {
+      "title": "BudgetCategory",
+      "description": "A user spending envelope and category allocation.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "allocated": {
+          "type": "number"
+        },
+        "spent": {
+          "type": "number"
+        },
+        "icon": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "color": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "key",
+        "ownerId",
+        "name",
+        "allocated",
+        "spent",
+        "icon",
+        "color",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "An accounting ledger entry (expense, income, internal transfer, or split refund).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "amount": {
+          "type": "number"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["expense", "income", "transfer", "refund"]
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "walletId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "date": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "upiRef": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "isDuplicate": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "amount",
+        "type",
+        "category",
+        "walletId",
+        "date",
+        "time",
+        "isDuplicate",
+        "createdAt"
+      ]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "A user savings target with progress and streak tracking.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "targetAmount": {
+          "type": "number"
+        },
+        "currentAmount": {
+          "type": "number"
+        },
+        "deadline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "streakDays": {
+          "type": "integer"
+        },
+        "icon": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "targetAmount",
+        "currentAmount",
+        "deadline",
+        "category",
+        "streakDays",
+        "icon",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CampusDue": {
+      "title": "CampusDue",
+      "description": "Upcoming scheduled outflow or stipend inflow on the timeline.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "amount": {
+          "type": "number"
+        },
+        "dueDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "type": {
+          "type": "string",
+          "enum": ["tuition", "hostel", "mess", "exam", "stipend"]
+        },
+        "isCredit": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "settled"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "amount",
+        "dueDate",
+        "type",
+        "isCredit",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BillSplit": {
+      "title": "BillSplit",
+      "description": "A shared bill record with bounded participants list and settlement tracking.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["rent", "mess", "electricity", "wifi", "project", "food", "other"]
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "splitType": {
+          "type": "string",
+          "enum": ["equal", "custom"]
+        },
+        "paidBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "payerUpi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "members": {
+          "type": "array",
+          "description": "Bounded participant array (1 to 20 members)."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "settled": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "category",
+        "totalAmount",
+        "splitType",
+        "paidBy",
+        "payerUpi",
+        "members",
+        "date",
+        "settled",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and personalized daily limit preferences, strictly readable and writable only by the owner."
+    },
+    "/users/{userId}/wallets/{walletId}": {
+      "schema": { "$ref": "#/entities/Wallet" },
+      "description": "Payment accounts and balances scoped to the owning user."
+    },
+    "/users/{userId}/categories/{categoryKey}": {
+      "schema": { "$ref": "#/entities/BudgetCategory" },
+      "description": "Spending categories and monthly envelope allocations scoped to the owning user."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Immutable-by-design financial ledger entries scoped to the owning user."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "Personal savings targets scoped to the owning user."
+    },
+    "/users/{userId}/dues/{dueId}": {
+      "schema": { "$ref": "#/entities/CampusDue" },
+      "description": "Scheduled dues and incoming stipends scoped to the owning user."
+    },
+    "/users/{userId}/splits/{splitId}": {
+      "schema": { "$ref": "#/entities/BillSplit" },
+      "description": "Shared bill records and settlement tracking scoped to the owning user."
+    }
+  }
+}
